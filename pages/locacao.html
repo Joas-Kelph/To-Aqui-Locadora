@@ -1,0 +1,71 @@
+<div id="locacao" class="container mt-4">
+    <div class="container mt-3">
+        <h2>Locação</h2>
+        <form id="form-locacao">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="locacao-cpf" class="form-label">CPF da Pessoa</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="locacao-cpf" maxlength="14" required>
+                        <button type="button" class="btn btn-primary" id="btn-buscar-pessoa-locacao">Buscar</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="locacao-nome" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Status da Pessoa</label>
+                    <input type="text" class="form-control" id="locacao-status" readonly>
+                </div>
+                <input type="hidden" id="locacao-pessoa-id" value="">
+                <div class="col-md-6">
+                    <label for="locacao-carro" class="form-label">Carro</label>
+                    <select id="locacao-carro" class="form-select" required></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="locacao-inicio" class="form-label">Data Início</label>
+                    <input type="date" class="form-control" id="locacao-inicio" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="locacao-fim" class="form-label">Data Fim</label>
+                    <input type="date" class="form-control" id="locacao-fim" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Valor Total Estimado</label>
+                    <input type="text" class="form-control" id="locacao-valor" readonly>
+                </div>
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">Registrar Locação</button>
+                </div>
+            </div>
+        </form>
+        <hr class="my-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="buscar-locacao-cpf" class="form-label">Buscar Locações Abertas por CPF</label>
+                <input type="text" class="form-control" id="buscar-locacao-cpf" maxlength="14">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary" id="btn-buscar-locacao">Buscar</button>
+            </div>
+        </div>
+        <div class="table-responsive mt-4">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>CPF</th>
+                        <th>Pessoa</th>
+                        <th>Carro</th>
+                        <th>Início</th>
+                        <th>Fim</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="locacoes-abertas"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="js/locacao.js"></script>

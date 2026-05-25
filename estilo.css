@@ -1,0 +1,39 @@
+.nav-tabs.flex-column {
+  border-right: 1px solid #dee2e6;
+}
+
+.nav-tabs.flex-column .nav-link {
+  border: 1px solid transparent;
+  border-right: none;
+  border-radius: 0;
+  color: #495057;
+}
+
+.nav-tabs.flex-column .nav-link:last-child {
+  border-bottom: none!important;
+}
+
+.nav-tabs.flex-column .nav-link.active {
+  color: #495057;
+  background-color: #e9ecef;
+  border-color: #dee2e6 #dee2e6 transparent;
+}
+
+.carros.nav-tabs {
+  border-bottom: none!important;
+}
+
+#menu-carros {
+  list-style: none;
+  
+  gap: 50px;
+}
+
+.adic-prop {
+  display: flex !important;
+  justify-items: center;
+}
+
+.btn {
+  border-top: 1px solid;
+}

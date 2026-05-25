@@ -1,0 +1,35 @@
+<div id="relatorio">
+    <div class="container mt-3">
+        <h2>Relatório de Locações</h2>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label for="relatorio-data-inicio" class="form-label">Data Início</label>
+                <input type="date" class="form-control" id="relatorio-data-inicio">
+            </div>
+            <div class="col-md-4">
+                <label for="relatorio-data-fim" class="form-label">Data Fim</label>
+                <input type="date" class="form-control" id="relatorio-data-fim">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-primary" id="btn-gerar-relatorio">Gerar Relatório</button>
+            </div>
+        </div>
+        <div class="table-responsive mt-4">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>CPF</th>
+                        <th>Pessoa</th>
+                        <th>Carro</th>
+                        <th>Início</th>
+                        <th>Fim</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="relatorio-info"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="js/relatorio.js"></script>

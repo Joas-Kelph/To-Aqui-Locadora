@@ -1,0 +1,171 @@
+<div id="carros">
+    <div id="pagina-in" class="container mt-3">
+        <div class="row">
+            <aside class="col-md-2 bg-light p-3 border">
+                <ul class="nav flex-column" id="menu-carros">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#carros-cont">Carros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modelos-cont">Modelos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#marcas-cont">Marcas</a>
+                    </li>
+                </ul>
+            </aside>
+            <main class="col-md-8">
+                <div id="carros-cont" class="mb-4">
+                    <div class="adic-prop d-flex justify-content-between align-items-center mb-1">
+                        <h2 class="mb-0">Carros</h2>
+                        <button type="button" class="btn btn-primary" id="btn-novo-carro">+ carro</button>
+                    </div>
+                    <div class="container text-center">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Placa</th>
+                                    <th scope="col">Marca</th>
+                                    <th scope="col">Modelo</th>
+                                    <th scope="col">Ano</th>
+                                    <th scope="col">Diária</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="carros-info"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="marcas-cont" class="mb-4">
+                    <div class="adic-prop d-flex justify-content-between align-items-center mb-1">
+                        <h2 class="mb-0">Marcas</h2>
+                        <button type="button" class="btn btn-primary" id="btn-nova-marca">+ Marca</button>
+                    </div>
+                    <div class="container text-center">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Marca</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="marcas-info"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="modelos-cont" class="mb-4">
+                    <div class="adic-prop d-flex justify-content-between align-items-center mb-1">
+                        <h2 class="mb-0">Modelos</h2>
+                        <button type="button" class="btn btn-primary" id="btn-novo-modelo">+ Modelo</button>
+                    </div>
+                    <div class="container text-center">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Marca</th>
+                                    <th scope="col">Modelo</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modelos-info"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+
+<div id="modals-carros">
+    <div class="modal fade" id="modalCarro" tabindex="-1" aria-labelledby="modalCarroLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="form-carro">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalCarroLabel">Cadastro de Carro</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="carro-id" value="">
+                        <div class="mb-3">
+                            <label for="placa" class="form-label">Placa</label>
+                            <input type="text" class="form-control" id="placa" required maxlength="10">
+                        </div>
+                        <div class="mb-3">
+                            <label for="carro-marca" class="form-label">Marca</label>
+                            <select id="carro-marca" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="carro-modelo" class="form-label">Modelo</label>
+                            <select id="carro-modelo" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="carro-ano" class="form-label">Ano</label>
+                            <input type="number" class="form-control" id="carro-ano" required min="1900" max="2100">
+                        </div>
+                        <div class="mb-3">
+                            <label for="carro-diaria" class="form-label">Valor da Diária</label>
+                            <input type="number" class="form-control" id="carro-diaria" step="0.01" required min="0">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalMarca" tabindex="-1" aria-labelledby="modalMarcaLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="form-marca">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalMarcaLabel">Cadastro de Marca</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="marca-id" value="">
+                        <div class="mb-3">
+                            <label for="marca-nome" class="form-label">Marca</label>
+                            <input type="text" class="form-control" id="marca-nome" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalModelo" tabindex="-1" aria-labelledby="modalModeloLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="form-modelo">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalModeloLabel">Cadastro de Modelo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="modelo-id" value="">
+                        <div class="mb-3">
+                            <label for="modelo-marca" class="form-label">Marca</label>
+                            <select id="modelo-marca" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="modelo-nome" class="form-label">Modelo</label>
+                            <input type="text" class="form-control" id="modelo-nome" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="js/carros.js"></script>
